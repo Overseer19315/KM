@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="KANE MAINFRAME — DIVI-64 Administrative Intelligence System">
+  <title>KANE MAINFRAME | DIVI-64</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- =====================================================
+     KANE MAINFRAME
+     BUILD 001 — COMPLETE HTML STRUCTURE
+     DIVI-64 INTERNAL SYSTEM
+====================================================== -->
+
+<!-- ================= AUTHENTICATION ================= -->
+
+<section id="login-screen" class="login-screen">
+  <div class="login-container">
+
+    <header class="login-header">
+      <div class="system-emblem">K</div>
+      <p class="system-classification">DIVI-64 // CONTROLLED SYSTEM</p>
+      <h1>KANE <span>MAINFRAME</span></h1>
+      <p class="login-subtitle">ADMINISTRATIVE INTELLIGENCE ENGINE</p>
+    </header>
+
+    <div class="login-panel">
+      <div class="panel-heading">
+        <span class="status-indicator"></span>
+        PERSONNEL AUTHENTICATION
+      </div>
+
+      <form id="login-form" autocomplete="off">
+
+        <label for="login-username">PERSONNEL USER</label>
+        <input
+          id="login-username"
+          name="username"
+          type="text"
+          placeholder="Enter personnel username"
+          autocomplete="username"
+          required
+        >
+
+        <label for="login-code">HOURLY ACCESS CODE</label>
+        <input
+          id="login-code"
+          name="accessCode"
+          type="password"
+          placeholder="Enter current access code"
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit" id="login-button">
+          AUTHENTICATE
+        </button>
+
+      </form>
+
+      <div id="login-message" class="login-message" role="status"></div>
+
+      <div class="login-information">
+        <div>
+          <span>AUTHORIZATION</span>
+          <strong>PERSONNEL ONLY</strong>
+        </div>
+        <div>
+          <span>SESSION TIMEOUT</span>
+          <strong>30 MINUTES</strong>
+        </div>
+        <div>
+          <span>OPERATING MODE</span>
+          <strong>LOCAL / OFFLINE</strong>
+        </div>
+      </div>
+    </div>
+
+    <footer class="login-footer">
+      KANE MAINFRAME // DIVI-64<br>
+      UNAUTHORIZED ACCESS IS NOT PERMITTED
+    </footer>
+
+  </div>
+</section>
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div id="application" class="application hidden">
+
+  <!-- TOP HEADER -->
+
+  <header class="topbar">
+
+    <div class="topbar-brand">
+      <div class="mini-emblem">K</div>
+      <div>
+        <strong>KANE MAINFRAME</strong>
+        <span>DIVI-64 ADMINISTRATIVE SYSTEM</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <span class="system-status-dot"></span>
+      <span id="system-status">SYSTEM OPERATIONAL</span>
+    </div>
+
+    <div class="topbar-user">
+      <div class="user-information">
+        <strong id="active-user-name">PERSONNEL</strong>
+        <span id="active-user-rank">CLEARANCE UNKNOWN</span>
+      </div>
+
+      <div id="active-user-badge" class="user-badge">CL-0</div>
+
+      <button id="logout-button" class="logout-button" type="button">
+        LOG OUT
+      </button>
+    </div>
+
+  </header>
+
+
+  <!-- APPLICATION BODY -->
+
+  <div class="application-body">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-section">
+        <span class="sidebar-heading">MAINFRAME</span>
+
+        <button class="nav-button active" data-view="dashboard">
+          <span class="nav-icon">01</span> Dashboard
+        </button>
+
+        <button class="nav-button" data-view="assistant">
+          <span class="nav-icon">02</span> KANE Assistant
+        </button>
+
+        <button class="nav-button" data-view="knowledge">
+          <span class="nav-icon">03</span> Knowledge Base
+        </button>
+
+        <button class="nav-button" data-view="reasoning">
+          <span class="nav-icon">04</span> Reasoning Engine
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="sidebar-heading">ADMINISTRATION</span>
+
+        <button class="nav-button" data-view="personnel">
+          <span class="nav-icon">05</span> Personnel
+        </button>
+
+        <button class="nav-button" data-view="reports">
+          <span class="nav-icon">06</span> Report Center
+        </button>
+
+        <button class="nav-button" data-view="statistics">
+          <span class="nav-icon">07</span> Statistics
+        </button>
+
+        <button class="nav-button" data-view="templates">
+          <span class="nav-icon">08</span> Templates
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="sidebar-heading">SYSTEM CONTROL</span>
+
+        <button class="nav-button" data-view="memory">
+          <span class="nav-icon">09</span> Memory & Context
+        </button>
+
+        <button class="nav-button" data-view="security">
+          <span class="nav-icon">10</span> Security
+        </button>
+
+        <button class="nav-button" data-view="activity">
+          <span class="nav-icon">11</span> Activity Logs
+        </button>
+
+        <button class="nav-button" data-view="settings">
+          <span class="nav-icon">12</span> Configuration
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>DIVI-64</span>
+        <span id="sidebar-version">KANE MAINFRAME</span>
+        <span id="sidebar-timezone">EUROPE / MADRID</span>
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+      <!-- PAGE HEADER -->
+
+      <div class="page-header">
+        <div>
+          <p class="page-classification">DIVI-64 // INTERNAL OPERATIONS</p>
+          <h1 id="page-title">SYSTEM DASHBOARD</h1>
+          <p id="page-description">Mainframe operational overview.</p>
+        </div>
+
+        <div class="page-clock">
+          <strong id="current-time">00:00:00</strong>
+          <span id="current-date">SYSTEM DATE</span>
+        </div>
+      </div>
+
+
+      <!-- ================= DASHBOARD ================= -->
+
+      <section id="view-dashboard" class="view-section active">
+
+        <div class="welcome-panel">
+          <div>
+            <span class="panel-overline">COMMAND ENVIRONMENT</span>
+            <h2 id="dashboard-greeting">WELCOME TO KANE MAINFRAME</h2>
+            <p id="dashboard-welcome-text">
+              Administrative intelligence system ready.
+            </p>
+          </div>
+
+          <div class="welcome-emblem">K</div>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <article class="dashboard-card">
+            <span>PERSONNEL ACCOUNTS</span>
+            <strong id="stat-personnel">02</strong>
+            <small>FIXED PERSONNEL STRUCTURE</small>
+          </article>
+
+          <article class="dashboard-card">
+            <span>ACTIVE SESSION</span>
+            <strong id="stat-sessions">01</strong>
+            <small id="session-status">SESSION ACTIVE</small>
+          </article>
+
+          <article class="dashboard-card">
+            <span>GENERATED REPORTS</span>
+            <strong id="stat-reports">00</strong>
+            <small>REPORT ARCHIVE</small>
+          </article>
+
+          <article class="dashboard-card">
+            <span>KNOWLEDGE CATEGORIES</span>
+            <strong>101</strong>
+            <small>BUILT-IN KNOWLEDGE SYSTEM</small>
+          </article>
+
+        </div>
+
+        <div class="dashboard-columns">
+
+          <article class="content-panel">
+            <div class="section-heading">
+              <h3>SYSTEM INFORMATION</h3>
+              <span class="status-label">OPERATIONAL</span>
+            </div>
+
+            <div class="information-list">
+              <div><span>System</span><strong>KANE MAINFRAME</strong></div>
+              <div><span>Organization</span><strong>DIVI-64</strong></div>
+              <div><span>Operating mode</span><strong>OFFLINE</strong></div>
+              <div><span>Reasoning verification</span><strong>STRICT</strong></div>
+              <div><span>Knowledge depth</span><strong>ENCYCLOPEDIC</strong></div>
+              <div><span>Conversation engine</span><strong>ADAPTIVE</strong></div>
+            </div>
+          </article>
+
+          <article class="content-panel">
+            <div class="section-heading">
+              <h3>RECENT ACTIVITY</h3>
+              <button data-view="activity" class="text-button">VIEW ALL</button>
+            </div>
+
+            <div id="dashboard-activity" class="activity-list">
+              <p class="empty-state">No activity recorded yet.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <article class="content-panel">
+          <div class="section-heading">
+            <h3>DAILY SYSTEM REPORT</h3>
+            <span class="status-label">AUTOMATIC</span>
+          </div>
+
+          <div id="daily-report-status">
+            Daily report generation status will appear here.
+          </div>
+        </article>
+
+      </section>
+
+
+      <!-- ================= KANE ASSISTANT ================= -->
+
+      <section id="view-assistant" class="view-section">
+
+        <div class="assistant-layout">
+
+          <div class="assistant-main">
+
+            <div class="assistant-heading">
+              <div class="assistant-avatar">K</div>
+              <div>
+                <h2>KANE</h2>
+                <span>CONVERSATION ENGINE // ONLINE</span>
+              </div>
+              <span id="assistant-mode" class="status-label">READY</span>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+              <div class="chat-message kane-message">
+                <span class="message-author">KANE MAINFRAME</span>
+                <div class="message-content">
+                  KANE MAINFRAME initialized. Awaiting instructions.
+                </div>
+              </div>
+            </div>
+
+            <form id="chat-form" class="chat-input-area">
+
+              <textarea
+                id="chat-input"
+                placeholder="Enter your message or instruction..."
+                rows="2"
+                required
+              ></textarea>
+
+              <button type="submit" id="chat-send-button">
+                SEND
+              </button>
+
+            </form>
+
+          </div>
+
+          <aside class="assistant-sidebar">
+
+            <div class="content-panel">
+              <h3>CONVERSATION SETTINGS</h3>
+
+              <label for="conversation-tone">RESPONSE TONE</label>
+              <select id="conversation-tone">
+                <option value="professional">Professional</option>
+                <option value="formal">Formal</option>
+                <option value="neutral">Neutral</option>
+                <option value="informal">Informal</option>
+              </select>
+
+              <label for="conversation-depth">RESPONSE DEPTH</label>
+              <select id="conversation-depth">
+                <option value="adaptive">Adaptive</option>
+                <option value="short">Concise</option>
+                <option value="detailed">Detailed</option>
+              </select>
+
+              <button id="clear-conversation" type="button">
+                CLEAR CONVERSATION
+              </button>
+            </div>
+
+            <div class="content-panel">
+              <h3>ENGINE STATUS</h3>
+              <div id="engine-status-list"></div>
+            </div>
+
+          </aside>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= KNOWLEDGE BASE ================= -->
+
+      <section id="view-knowledge" class="view-section">
+
+        <div class="content-panel">
+          <div class="section-heading">
+            <h2>KNOWLEDGE BASE</h2>
+            <span class="status-label">OFFLINE DATABASE</span>
+          </div>
+
+          <p>
+            Built-in encyclopedic knowledge system.
+            100 standard categories and one special creator category.
+          </p>
+
+          <div class="search-container">
+            <input
+              id="knowledge-search"
+              type="search"
+              placeholder="Search knowledge, subjects or concepts..."
+            >
+          </div>
+
+          <div class="knowledge-filters">
+            <select id="knowledge-department">
+              <option value="all">ALL DEPARTMENTS</option>
+              <option value="general">GENERAL CONVERSATION</option>
+              <option value="identity">KANE IDENTITY</option>
+              <option value="intelligence">INTELLIGENCE</option>
+              <option value="mathematics">MATHEMATICS</option>
+              <option value="education">EDUCATION</option>
+              <option value="technology">TECHNOLOGY</option>
+              <option value="productivity">PRODUCTIVITY</option>
+              <option value="advanced">ADVANCED CONVERSATION</option>
+              <option value="culture">CULTURE & ENTERTAINMENT</option>
+              <option value="operations">SYSTEM OPERATIONS</option>
+              <option value="creator">CREATOR PROFILE</option>
+            </select>
+          </div>
+
+          <div id="knowledge-category-list" class="knowledge-grid">
+            <p class="empty-state">Knowledge categories will load here.</p>
+          </div>
+
+          <div id="knowledge-article" class="knowledge-article hidden">
+            <button id="knowledge-back" type="button">BACK TO CATEGORIES</button>
+            <h2 id="knowledge-article-title"></h2>
+            <div id="knowledge-article-content"></div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= REASONING ENGINE ================= -->
+
+      <section id="view-reasoning" class="view-section">
+
+        <div class="content-panel">
+          <div class="section-heading">
+            <h2>REASONING & INTELLIGENCE ENGINE</h2>
+            <span class="status-label">STRICT VERIFICATION</span>
+          </div>
+
+          <div class="settings-grid">
+
+            <div>
+              <label for="reasoning-depth">REASONING DEPTH</label>
+              <select id="reasoning-depth">
+                <option value="automatic">AUTOMATIC</option>
+                <option value="standard">STANDARD</option>
+                <option value="advanced">ADVANCED</option>
+                <option value="deep">DEEP ANALYSIS</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="reasoning-verification">VERIFICATION</label>
+              <select id="reasoning-verification">
+                <option value="strict">STRICT</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="reasoning-explanation">EXPLANATION</label>
+              <select id="reasoning-explanation">
+                <option value="adaptive">ADAPTIVE</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div id="reasoning-components" class="module-grid"></div>
+
+          <div class="content-panel">
+            <h3>REASONING OUTPUT</h3>
+            <div id="reasoning-output">
+              Awaiting reasoning operations.
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= PERSONNEL ================= -->
+
+      <section id="view-personnel" class="view-section">
+
+        <div class="content-panel">
+          <div class="section-heading">
+            <h2>PERSONNEL MANAGEMENT</h2>
+            <span class="status-label">FIXED PERSONNEL</span>
+          </div>
+
+          <p>
+            The system recognizes exactly two authorized administrative accounts.
+          </p>
+
+          <div id="personnel-list" class="personnel-grid">
+
+            <article class="personnel-card">
+              <span class="personnel-clearance">CL-5</span>
+              <h3>ANDRÉS</h3>
+              <strong>COMANDANTE SENIOR</strong>
+              <p>COS // MAXIMUM AUTHORITY</p>
+              <span id="cos-account-status">OFFLINE</span>
+            </article>
+
+            <article class="personnel-card">
+              <span class="personnel-clearance">CL-4</span>
+              <h3>HUGO</h3>
+              <strong>COMANDANTE</strong>
+              <p>CO // EXECUTIVE AUTHORITY</p>
+              <span id="co-account-status">OFFLINE</span>
+            </article>
+
+          </div>
+
+          <div class="content-panel">
+            <h3>PERSONNEL RECORD</h3>
+            <div id="personnel-details">
+              Select a personnel record to inspect authorized information.
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= REPORT CENTER ================= -->
+
+      <section id="view-reports" class="view-section">
+
+        <div class="content-panel">
+
+          <div class="section-heading">
+            <h2>REPORT CENTER</h2>
+            <span class="status-label">DOCUMENT MANAGEMENT</span>
+          </div>
+
+          <div class="report-navigation">
+            <button data-report-tab="new" class="report-tab active">NEW REPORT</button>
+            <button data-report-tab="archive" class="report-tab">REPORT ARCHIVE</button>
+            <button data-report-tab="templates" class="report-tab">TEMPLATES</button>
+            <button data-report-tab="statistics" class="report-tab">STATISTICS</button>
+          </div>
+
+          <!-- NEW REPORT -->
+
+          <div id="report-tab-new" class="report-tab-content active">
+
+            <h3>GENERATE NEW REPORT</h3>
+
+            <form id="report-form">
+
+              <label for="report-category">REPORT CATEGORY</label>
+              <select id="report-category" required>
+                <option value="RPT-001">RPT-001 GENERAL</option>
+                <option value="RPT-002">RPT-002 PERSONNEL</option>
+                <option value="RPT-003">RPT-003 OPERATIONAL</option>
+                <option value="RPT-004">RPT-004 ADMINISTRATIVE</option>
+                <option value="RPT-005">RPT-005 SECURITY</option>
+                <option value="RPT-006">RPT-006 TECHNICAL</option>
+                <option value="RPT-007">RPT-007 EXECUTIVE</option>
+                <option value="RPT-008">RPT-008 CUSTOM</option>
+              </select>
+
+              <label for="report-title">REPORT TITLE</label>
+              <input id="report-title" type="text" required>
+
+              <label for="report-description">REPORT DESCRIPTION</label>
+              <textarea id="report-description" rows="3"></textarea>
+
+              <label for="report-information">SOURCE INFORMATION</label>
+              <textarea
+                id="report-information"
+                rows="8"
+                placeholder="Enter the information KANE should analyze..."
+                required
+              ></textarea>
+
+              <label for="report-template">REPORT TEMPLATE</label>
+              <select id="report-template">
+                <option value="standard">STANDARD</option>
+                <option value="executive">EXECUTIVE</option>
+                <option value="technical">TECHNICAL</option>
+                <option value="operational">OPERATIONAL</option>
+                <option value="custom">CUSTOM</option>
+              </select>
+
+              <button type="submit">GENERATE REPORT</button>
+
+            </form>
+
+            <div id="report-generation-status"></div>
+
+          </div>
+
+          <!-- REPORT ARCHIVE -->
+
+          <div id="report-tab-archive" class="report-tab-content hidden">
+
+            <h3>REPORT ARCHIVE</h3>
+
+            <input
+              id="report-search"
+              type="search"
+              placeholder="Search by report ID or title..."
+            >
+
+            <div id="report-archive-list"></div>
+
+          </div>
+
+          <!-- TEMPLATES -->
+
+          <div id="report-tab-templates" class="report-tab-content hidden">
+
+            <h3>DOCUMENT TEMPLATES</h3>
+            <div id="report-template-list"></div>
+
+          </div>
+
+          <!-- REPORT STATISTICS -->
+
+          <div id="report-tab-statistics" class="report-tab-content hidden">
+
+            <h3>REPORT STATISTICS</h3>
+            <div id="report-statistics-content"></div>
+
+          </div>
+
+        </div>
+
+        <div id="report-preview" class="content-panel hidden">
+          <h3>REPORT PREVIEW</h3>
+          <div id="report-preview-content"></div>
+
+          <button id="report-export-pdf" type="button">EXPORT PDF</button>
+          <button id="report-export-docx" type="button">EXPORT DOCX</button>
+          <button id="report-close-preview" type="button">CLOSE</button>
+        </div>
+
+      </section>
+
+
+      <!-- ================= STATISTICS ================= -->
+
+      <section id="view-statistics" class="view-section">
+
+        <div class="content-panel">
+          <h2>SYSTEM STATISTICS</h2>
+          <div id="system-statistics"></div>
+        </div>
+
+        <div class="content-panel">
+          <h3>PERSONNEL STATISTICS</h3>
+          <div id="personnel-statistics"></div>
+        </div>
+
+        <div class="content-panel">
+          <h3>REPORT STATISTICS</h3>
+          <div id="global-report-statistics"></div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= TEMPLATES ================= -->
+
+      <section id="view-templates" class="view-section">
+
+        <div class="content-panel">
+          <h2>DOCUMENT TEMPLATES</h2>
+          <p>Official KANE MAINFRAME document structures.</p>
+          <div id="global-template-list"></div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= MEMORY & CONTEXT ================= -->
+
+      <section id="view-memory" class="view-section">
+
+        <div class="content-panel">
+          <div class="section-heading">
+            <h2>MEMORY & CONTEXT ENGINE</h2>
+            <span class="status-label">HYBRID MEMORY POLICY</span>
+          </div>
+
+          <div class="module-grid">
+
+            <article class="module-card">
+              <h3>SHORT-TERM MEMORY</h3>
+              <p>Current conversation and temporary context.</p>
+              <div id="short-term-memory"></div>
+            </article>
+
+            <article class="module-card">
+              <h3>LONG-TERM MEMORY</h3>
+              <p>Approved persistent knowledge and memories.</p>
+              <div id="long-term-memory"></div>
+            </article>
+
+            <article class="module-card">
+              <h3>PERSONNEL MEMORY</h3>
+              <p>Individual COS and CO memory profiles.</p>
+              <div id="personnel-memory"></div>
+            </article>
+
+            <article class="module-card">
+              <h3>CONTEXT ENGINE</h3>
+              <p>Conversation continuity and contextual references.</p>
+              <div id="context-engine-status"></div>
+            </article>
+
+          </div>
+
+          <div class="content-panel">
+            <h3>MEMORY MANAGEMENT</h3>
+            <div id="memory-list"></div>
+          </div>
+
+          <div id="memory-proposal" class="content-panel hidden">
+            <h3>MEMORY PROPOSAL</h3>
+            <div id="memory-proposal-content"></div>
+            <button id="memory-approve" type="button">APPROVE</button>
+            <button id="memory-reject" type="button">REJECT</button>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= SECURITY ================= -->
+
+      <section id="view-security" class="view-section">
+
+        <div class="content-panel">
+          <div class="section-heading">
+            <h2>SECURITY & ACCESS CONTROL</h2>
+            <span class="status-label">LOCAL AUTHENTICATION</span>
+          </div>
+
+          <div class="information-list">
+            <div><span>Authentication</span><strong>USER + HOURLY CODE</strong></div>
+            <div><span>Code distribution</span><strong>SHARED COS / CO</strong></div>
+            <div><span>Code schedule</span><strong>168 WEEKLY CODES</strong></div>
+            <div><span>Timezone</span><strong>EUROPE / MADRID</strong></div>
+            <div><span>Session timeout</span><strong>30 MINUTES</strong></div>
+            <div><span>Account suspension</span><strong>NOT IMPLEMENTED</strong></div>
+          </div>
+
+          <div class="content-panel">
+            <h3>PERMISSION MATRIX</h3>
+            <div id="permission-matrix"></div>
+          </div>
+
+          <div class="content-panel">
+            <h3>SESSION INFORMATION</h3>
+            <div id="security-session-information"></div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= ACTIVITY LOGS ================= -->
+
+      <section id="view-activity" class="view-section">
+
+        <div class="content-panel">
+          <div class="section-heading">
+            <h2>ACTIVITY LOGS</h2>
+            <span class="status-label">AUDIT RECORDS</span>
+          </div>
+
+          <input
+            id="activity-search"
+            type="search"
+            placeholder="Search activity records..."
+          >
+
+          <select id="activity-filter">
+            <option value="all">ALL ACTIVITY</option>
+            <option value="authentication">AUTHENTICATION</option>
+            <option value="administrative">ADMINISTRATIVE</option>
+            <option value="reports">REPORTS</option>
+            <option value="system">SYSTEM</option>
+          </select>
+
+          <div id="activity-log-list"></div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= CONFIGURATION ================= -->
+
+      <section id="view-settings" class="view-section">
+
+        <div class="content-panel">
+          <div class="section-heading">
+            <h2>SYSTEM CONFIGURATION</h2>
+            <span class="status-label">CONFIGURATION CONTROL</span>
+          </div>
+
+          <div class="settings-group">
+            <h3>CONVERSATION ENGINE</h3>
+
+            <label for="setting-tone">DEFAULT PERSONALITY</label>
+            <select id="setting-tone">
+              <option value="professional">PROFESSIONAL</option>
+              <option value="formal">FORMAL</option>
+              <option value="neutral">NEUTRAL</option>
+              <option value="informal">INFORMAL</option>
+            </select>
+
+            <label for="setting-humor">HUMOR LEVEL</label>
+            <select id="setting-humor">
+              <option value="high">HIGH</option>
+              <option value="moderate">MODERATE</option>
+              <option value="low">LOW</option>
+            </select>
+
+            <label for="setting-initiative">INITIATIVE</label>
+            <select id="setting-initiative">
+              <option value="moderate">MODERATE</option>
+              <option value="low">LOW</option>
+              <option value="high">HIGH</option>
+            </select>
+
+          </div>
+
+          <div class="settings-group">
+            <h3>MEMORY ENGINE</h3>
+
+            <label for="setting-memory">MEMORY POLICY</label>
+            <select id="setting-memory">
+              <option value="hybrid">HYBRID</option>
+            </select>
+
+          </div>
+
+          <div class="settings-group">
+            <h3>KNOWLEDGE ENGINE</h3>
+
+            <label for="setting-knowledge">KNOWLEDGE MODE</label>
+            <select id="setting-knowledge">
+              <option value="offline">OFFLINE</option>
+            </select>
+
+            <label for="setting-depth">KNOWLEDGE DEPTH</label>
+            <select id="setting-depth">
+              <option value="encyclopedic">ENCYCLOPEDIC</option>
+            </select>
+
+          </div>
+
+          <div class="settings-group">
+            <h3>DAILY REPORT</h3>
+
+            <label for="setting-daily-report">AUTOMATIC REPORT</label>
+            <select id="setting-daily-report">
+              <option value="enabled">ENABLED</option>
+            </select>
+
+            <label for="setting-report-time">GENERATION TIME</label>
+            <input id="setting-report-time" type="time" value="00:00">
+
+            <label for="setting-report-format">DOCUMENT FORMAT</label>
+            <select id="setting-report-format">
+              <option value="pdf">PDF</option>
+            </select>
+
+          </div>
+
+          <button id="save-settings" type="button">SAVE CONFIGURATION</button>
+          <div id="settings-status"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= CREATOR PROFILE ================= -->
+
+      <section id="view-creator" class="view-section">
+
+        <div class="content-panel">
+          <div class="section-heading">
+            <h2>CREATOR PROFILE</h2>
+            <span class="status-label">CATEGORY 101</span>
+          </div>
+
+          <div class="creator-profile">
+            <span>MAINFRAME CREATOR</span>
+            <h2>ANDRÉS</h2>
+            <strong>COS // CL-5</strong>
+            <p>THE PAPI CHULO RECOGNITION PROGRAM</p>
+          </div>
+
+          <div class="content-panel">
+            <h3>CREATOR RECOGNITION</h3>
+            <div id="creator-recognition"></div>
+          </div>
+
+          <div class="content-panel">
+            <h3>DAILY CREATOR FACT</h3>
+            <div id="daily-creator-fact"></div>
+          </div>
+
+          <div class="content-panel">
+            <h3>CREATOR FACT ARCHIVE</h3>
+            <div id="creator-fact-archive"></div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= HELP ================= -->
+
+      <section id="view-help" class="view-section">
+
+        <div class="content-panel">
+          <h2>KANE MAINFRAME — SYSTEM HELP</h2>
+          <div id="system-help-content"></div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= GLOBAL OUTPUT ================= -->
+
+      <div id="global-notification" class="global-notification hidden"
+           role="status"></div>
+
+      <div id="global-modal" class="modal-overlay hidden">
+        <div class="modal-window">
+          <button id="modal-close" type="button">CLOSE</button>
+          <div id="modal-content"></div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- ================= SESSION FOOTER ================= -->
+
+  <footer id="application-footer" class="application-footer hidden">
+    <span>KANE MAINFRAME</span>
+    <span>DIVI-64 INTERNAL SYSTEM</span>
+    <span id="footer-session-status">SESSION ACTIVE</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
